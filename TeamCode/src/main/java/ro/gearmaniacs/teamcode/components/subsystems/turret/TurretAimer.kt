@@ -13,25 +13,26 @@ import ro.gearmaniacs.teamcode.myaxon
 
 class TurretAimer(private val axon: RTPAxon) {
 
-    var gearRatio = RobotHardware.TURRET_GEAR_RATIO
-    var limitDeg = RobotHardware.TURRET_LIMIT_DEG
-    var flipHysteresisDeg = RobotHardware.TURRET_FLIP_HYSTERESIS
-    var kStatic = 0.0
+    //var gearRatio = RobotHardware.TURRET_GEAR_RATIO
+    //var limitDeg = RobotHardware.TURRET_LIMIT_DEG
+    //var flipHysteresisDeg = RobotHardware.TURRET_FLIP_HYSTERESIS
+    //var kStatic = 0.0
 
     private var flipped = false
 
-    fun turretAngleDeg(): Double = axon.totalRotation / gearRatio
+    //fun turretAngleDeg(): Double = axon.totalRotation / gearRatio
 
     fun aimAtGoal(robotX: Double, robotY: Double, robotHeadingRad: Double,
                   goalX: Double, goalY: Double) {
         val toGoalRad = atan2(goalY - robotY, goalX - robotX)
         val toGoalDeg = Math.toDegrees(toGoalRad)
         val headingDeg = Math.toDegrees(robotHeadingRad)
-        val desiredOutDeg = wrapDeg(toGoalDeg - headingDeg)
-        aimToOutputAngleDeg(desiredOutDeg)
+        //val desiredOutDeg = wrapDeg(toGoalDeg - headingDeg)
+        //aimToOutputAngleDeg(desiredOutDeg)
     }
 
     private fun aimToOutputAngleDeg(desiredOutputDeg: Double) {
+        /*
         val desired = wrapDeg(desiredOutputDeg)
         val normal = wrapDeg(desired)
         val flipped180 = wrapDeg(desired + 180.0)
@@ -54,8 +55,10 @@ class TurretAimer(private val axon: RTPAxon) {
                 val pickFlip = abs(flipped180) < abs(normal)
                 pickFlip to clampDeg(if (pickFlip) flipped180 else normal, limitDeg)
             }
-        }
+            */
 
+        }
+/*
         flipped = chooseFlip
         val err = chosenOut - turretAngleDeg()
         if (kStatic > 0.0 && abs(err) > 1.0) {
@@ -65,18 +68,22 @@ class TurretAimer(private val axon: RTPAxon) {
 
         val servoTarget = chosenOut * gearRatio
         axon.setTargetRotation(servoTarget)
+
+ */
     }
 
-    fun isFlipped(): Boolean = flipped
-    fun update() = axon.update()
+    //fun isFlipped(): Boolean = flipped
+    //fun update() = axon.update()
 
-    private fun wrapDeg(a: Double): Double {
+    //private fun wrapDeg(a: Double): Double {
+     /*
         var x = a % 360.0
         if (x <= -180.0) x += 360.0
         if (x > 180.0) x -= 360.0
         return x
-    }
+        */
+    //}
 
-    private fun clampDeg(a: Double, lim: Double): Double =
-        max(-lim, min(lim, a))
-}
+    //private fun clampDeg(a: Double, lim: Double): Double =
+        //max(-lim, min(lim, a))
+

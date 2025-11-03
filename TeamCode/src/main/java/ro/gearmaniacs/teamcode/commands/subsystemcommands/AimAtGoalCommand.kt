@@ -24,10 +24,11 @@ class AimAtGoalCommand(
         get() = false // run until canceled
 
     override fun start() {
-        turret.resetPID()
+        //turret.resetPID()
     }
 
     override fun update() {
+        /*
         val pose = follower.pose
         turret.aimAtGoal(
             robotX = pose.x,
@@ -36,10 +37,12 @@ class AimAtGoalCommand(
             goalX = goalX,
             goalY = goalY
         )
+        */
+
     }
 
     override fun stop(interrupted: Boolean) {
-        if (interrupted) turret.stopTurret()
+        //if (interrupted) turret.stopTurret()
     }
 }
 

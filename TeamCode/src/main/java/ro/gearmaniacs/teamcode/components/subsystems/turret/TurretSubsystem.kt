@@ -9,18 +9,19 @@ class TurretSubsystem(
     private val limitDeg: Double,
     private val flipHysteresis: Double
 ) : Subsystem {
-
+    /*
     private val aimer = TurretAimer(axon).apply {
         this.gearRatio = gearRatio
         this.limitDeg = limitDeg
         this.flipHysteresisDeg = flipHysteresis
     }
-
+*/
     override fun periodic() {
-        aimer.update()
+        //aimer.update()
     }
 
-    fun aimAtGoal(
+    //fun aimAtGoal(
+        /*
         robotX: Double,
         robotY: Double,
         robotHeadingRad: Double,
@@ -33,4 +34,6 @@ class TurretSubsystem(
 
     fun resetPID() = axon.resetPID()
     fun stopTurret() = axon.setPower(0.0)
+    */
+
 }

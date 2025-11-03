@@ -19,11 +19,16 @@ class TurretPedroAimTest : OpMode() {
 
     companion object {
         // Dashboard-tunable parameters
-        @JvmField var GOAL_X = 36.0
-        @JvmField var GOAL_Y = 36.0
-        @JvmField var START_X = 0.0
-        @JvmField var START_Y = 0.0
-        @JvmField var START_HEADING_DEG = 0.0
+        @JvmField
+        var GOAL_X = 36.0
+        @JvmField
+        var GOAL_Y = 36.0
+        @JvmField
+        var START_X = 0.0
+        @JvmField
+        var START_Y = 0.0
+        @JvmField
+        var START_HEADING_DEG = 0.0
     }
 
     private var lastTargetDeg: Double? = null
@@ -34,6 +39,8 @@ class TurretPedroAimTest : OpMode() {
     private val dashboard = FtcDashboard.getInstance()
 
     override fun init() {
+        /*
+    }
         telemetry = MultipleTelemetry(telemetry, dashboard.telemetry)
 
         // === Initialize hardware (includes turret) ===
@@ -49,9 +56,12 @@ class TurretPedroAimTest : OpMode() {
         telemetry.addLine("✅ Turret Pedro Aim Test Ready")
         telemetry.addLine("Use Dashboard to adjust GOAL_X / GOAL_Y.")
         telemetry.update()
+
+         */
     }
 
     override fun loop() {
+        /*
         // --- Update pose from Pedro ---
         follower.update()
         val pose = follower.pose
@@ -92,5 +102,7 @@ class TurretPedroAimTest : OpMode() {
         telemetry.addLine(robot.turretAxon.log())
 
         telemetry.update()
+    }
+    */
     }
 }
