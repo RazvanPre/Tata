@@ -14,8 +14,18 @@ class RobotHardware {
 
 	lateinit var coreHexMotor: DcMotor
 
+	lateinit var tun1: DcMotorSimple
+
+	lateinit var tun2: DcMotorSimple
+
+
 	// --- Initialize hardware ---
 	fun init(hardwareMap: HardwareMap) {
+		tun1 = hardwareMap.get(DcMotor::class.java, "tun1")
+		tun2 = hardwareMap.get(DcMotor::class.java, "tun2")
+
+		tun1.direction = DcMotorSimple.Direction.REVERSE
+		tun2.direction = DcMotorSimple.Direction.REVERSE
 		// --- Enable automatic bulk caching ---
 		modules = hardwareMap.getAll(LynxModule::class.java)
 		modules.forEach { it.bulkCachingMode = LynxModule.BulkCachingMode.AUTO }

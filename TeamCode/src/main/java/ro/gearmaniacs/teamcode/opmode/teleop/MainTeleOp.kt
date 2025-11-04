@@ -83,7 +83,13 @@ class MainTeleOp : NextFTCOpMode() {
         telemetry.addData("Pose", "x=%.1f y=%.1f h=%.1f°", pose.x, pose.y, Math.toDegrees(pose.heading))
         telemetry.addData("Intake Encoder", intake.getEncoderPosition())
         telemetry.update()
+        if (gamepad2.right_trigger > 0.1) {
+            intake.Start_aruncare()
+        } else {
+            intake.Stop_aruncare()
+        }
     }
+
 
     override fun onStop() {
         CommandManager.cancelAll()
